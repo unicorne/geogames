@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Flag Master</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- ── Menu Screen ── -->
+    <div id="screen-menu" class="screen">
+      <div class="game-title">
+        <h1>FLAG MASTER</h1>
+        <p>Identify the flag. Beat the clock. Top the board.</p>
+      </div>
+
+      <div class="auth-box">
+        <h3>Player Login</h3>
+        <div id="auth-form">
+          <input type="text" id="input-user" placeholder="Username" autocomplete="username" maxlength="20">
+          <input type="password" id="input-pass" placeholder="Password" autocomplete="current-password">
+          <div class="auth-row">
+            <button class="btn btn-primary" id="btn-login" style="flex:1">Login</button>
+            <button class="btn" id="btn-register" style="flex:1">Register</button>
+          </div>
+        </div>
+        <div id="auth-logged" class="logged-in-box" style="display:none">
+          <span style="color:var(--text-sec)">Playing as</span>
+          <span id="logged-username" class="username"></span>
+          <button class="btn btn-small btn-ghost btn-logout" id="btn-logout">Logout</button>
+        </div>
+        <div id="auth-msg" class="msg"></div>
+      </div>
+
+      <button class="btn-play" id="btn-play">
+        START GAME
+        <span style="display:block;font-size:13px;font-weight:400;opacity:0.7;margin-top:2px">30 seconds — press Enter</span>
+      </button>
+
+      <div class="leaderboard" style="margin-top:32px">
+        <h3>Leaderboard</h3>
+        <div class="lb-list">
+          <div class="lb-empty">No scores yet. Be the first!</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Game Screen ── -->
+    <div id="screen-game" class="screen">
+      <div class="game-hud">
+        <div class="hud-stat">
+          <div class="value time-value">30s</div>
+          <div class="label">Time</div>
+        </div>
+        <div class="timer-wrap">
+          <div class="timer-bar" style="width:100%"></div>
+        </div>
+        <div class="hud-stat">
+          <div class="value score-value">0</div>
+          <div class="label">Score</div>
+        </div>
+        <div class="hud-stat">
+          <div class="value streak-value">0x</div>
+          <div class="label">Streak</div>
+        </div>
+      </div>
+
+      <div class="question-area">
+        <div class="country-name">Loading...</div>
+      </div>
+
+      <div class="flags-grid">
+        <div class="flag-card" role="button" tabindex="0">
+          <img class="flag-img" src="" alt="Flag 1">
+          <span class="key-hint">1</span>
+        </div>
+        <div class="flag-card" role="button" tabindex="0">
+          <img class="flag-img" src="" alt="Flag 2">
+          <span class="key-hint">2</span>
+        </div>
+        <div class="flag-card" role="button" tabindex="0">
+          <img class="flag-img" src="" alt="Flag 3">
+          <span class="key-hint">3</span>
+        </div>
+        <div class="flag-card" role="button" tabindex="0">
+          <img class="flag-img" src="" alt="Flag 4">
+          <span class="key-hint">4</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Results Screen ── -->
+    <div id="screen-results" class="screen">
+      <div class="results-header">
+        <h2>Time's Up!</h2>
+        <p>Here's how you did</p>
+      </div>
+
+      <div class="final-score">0</div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-val" id="stat-correct" style="color:var(--green)">0</div>
+          <div class="stat-label">Correct</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" id="stat-accuracy" style="color:var(--blue)">0%</div>
+          <div class="stat-label">Accuracy</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" id="stat-streak" style="color:var(--amber)">0</div>
+          <div class="stat-label">Best Streak</div>
+        </div>
+      </div>
+
+      <div class="results-actions">
+        <button class="btn-play" id="btn-again" style="max-width:240px;padding:14px 28px;font-size:16px">
+          PLAY AGAIN
+          <span style="display:block;font-size:12px;font-weight:400;opacity:0.7;margin-top:2px">press Enter</span>
+        </button>
+        <button class="btn" id="btn-menu">Menu</button>
+      </div>
+
+      <div class="leaderboard">
+        <h3>Leaderboard</h3>
+        <div class="lb-list">
+          <div class="lb-empty">No scores yet</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="countries.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
